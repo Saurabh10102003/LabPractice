@@ -1,1 +1,482 @@
 <p>Hello world!</p>
+<p># List running containers
+docker ps
+
+# List all containers
+docker ps -a
+
+# List all images
+docker images
+
+# Download Nginx image
+docker pull nginx
+
+# Create and run a container
+docker run -d --name mynginx -p 8080:80 nginx
+
+# Stop container
+docker stop mynginx
+
+# Start container
+docker start mynginx
+
+# Restart container
+docker restart mynginx
+
+# Pause container
+docker pause mynginx
+
+# Unpause container
+docker unpause mynginx
+
+# Connect to running container
+docker exec -it mynginx /bin/bash
+
+# Display container logs
+docker logs mynginx
+
+# Display container details
+docker inspect mynginx
+
+# Stop container
+docker stop mynginx
+
+# Remove container
+docker rm mynginx
+
+# Remove image
+docker rmi nginx
+
+# Force remove container
+docker rm -f mynginx
+
+# Force remove image
+docker rmi -f nginx
+</p>
+<p>
+# ==========================================
+# 1. DOCKER BASIC COMMANDS
+# ==========================================
+
+# Check Docker version
+docker --version
+
+# Display Docker system information
+docker info
+
+# Display Docker client and server versions
+docker version
+
+# Display available commands
+docker --help
+
+# Get help for a specific command
+docker run --help
+
+
+# ==========================================
+# 2. DOCKER IMAGE COMMANDS
+# ==========================================
+
+# Search for an image on Docker Hub
+docker search nginx
+
+# Download an image
+docker pull nginx
+
+# Download a specific version
+docker pull nginx:1.27
+
+# List all images
+docker images
+
+# Inspect image details
+docker image inspect nginx
+
+# Display image layer history
+docker history nginx
+
+# Remove an image
+docker rmi nginx
+
+# Force remove an image
+docker rmi -f nginx
+
+# Remove dangling images
+docker image prune
+
+
+# ==========================================
+# 3. CONTAINER LIFE CYCLE COMMANDS
+# ==========================================
+
+# Create a container without starting it
+docker create --name mynginx nginx
+
+# Create and run a container
+docker run --name mynginx nginx
+
+# Run a container in background
+docker run -d --name mynginx nginx
+
+# Run a container with port mapping
+docker run -d --name mynginx -p 8080:80 nginx
+
+# Run a container in interactive mode
+docker run -it ubuntu bash
+
+# List running containers
+docker ps
+
+# List all containers
+docker ps -a
+
+# List only container IDs
+docker ps -aq
+
+# Start container
+docker start mynginx
+
+# Stop container
+docker stop mynginx
+
+# Restart container
+docker restart mynginx
+
+# Pause container
+docker pause mynginx
+
+# Unpause container
+docker unpause mynginx
+
+# Immediately kill container
+docker kill mynginx
+
+# Remove stopped container
+docker rm mynginx
+
+# Force remove running container
+docker rm -f mynginx
+
+# Rename container
+docker rename mynginx webserver
+
+# Automatically remove container after exit
+docker run --rm -it ubuntu bash
+
+
+# ==========================================
+# 4. CONTAINER MANAGEMENT AND DEBUGGING
+# ==========================================
+
+# Connect to running container
+docker exec -it mynginx /bin/bash
+
+# Connect using shell
+docker exec -it mynginx /bin/sh
+
+# Execute a command inside container
+docker exec mynginx ls
+
+# Attach to running container
+docker attach mynginx
+
+# Display container logs
+docker logs mynginx
+
+# Display live logs
+docker logs -f mynginx
+
+# Display last 20 lines of logs
+docker logs --tail 20 mynginx
+
+# Display detailed container information
+docker inspect mynginx
+
+# Display running processes inside container
+docker top mynginx
+
+# Monitor CPU and memory usage
+docker stats
+
+# Display container port mapping
+docker port mynginx
+
+# Display changes in container filesystem
+docker diff mynginx
+
+
+# ==========================================
+# 5. COPY FILES BETWEEN HOST AND CONTAINER
+# ==========================================
+
+# Copy file from host to container
+docker cp index.html mynginx:/usr/share/nginx/html/
+
+# Copy website folder to container
+docker cp ./website/. mynginx:/usr/share/nginx/html/
+
+# Copy file from container to host
+docker cp mynginx:/usr/share/nginx/html/index.html .
+
+# Create image from existing container
+docker commit mynginx mywebsite:v1
+
+
+# ==========================================
+# 6. DOCKERFILE AND CUSTOM IMAGE
+# ==========================================
+
+# Build image using Dockerfile
+docker build -t mywebsite .
+
+# Build image with version tag
+docker build -t mywebsite:v1 .
+
+# Build without using cache
+docker build --no-cache -t mywebsite .
+
+# Build using a specific Dockerfile
+docker build -f Dockerfile -t mywebsite .
+
+# Run custom image
+docker run -d -p 8080:80 --name website mywebsite
+
+# Tag an existing image
+docker tag mywebsite mywebsite:v2
+
+
+# ==========================================
+# 7. DOCKER VOLUME COMMANDS
+# ==========================================
+
+# Create volume
+docker volume create myvolume
+
+# List volumes
+docker volume ls
+
+# Inspect volume
+docker volume inspect myvolume
+
+# Run container with named volume
+docker run -d --name webvolume -v myvolume:/usr/share/nginx/html nginx
+
+# Mount current project folder into container
+docker run -d -p 8080:80 -v "${PWD}:/usr/share/nginx/html:ro" nginx
+
+# Remove unused volume
+docker volume rm myvolume
+
+# Remove unused anonymous volumes
+docker volume prune
+
+
+# ==========================================
+# 8. DOCKER NETWORK COMMANDS
+# ==========================================
+
+# List networks
+docker network ls
+
+# Create custom network
+docker network create mynetwork
+
+# Inspect network
+docker network inspect mynetwork
+
+# Run container on custom network
+docker run -d --name webapp --network mynetwork nginx
+
+# Connect existing container to network
+docker network connect mynetwork mynginx
+
+# Disconnect container from network
+docker network disconnect mynetwork mynginx
+
+# Remove unused network
+docker network rm mynetwork
+
+# Remove all unused networks
+docker network prune
+
+
+# ==========================================
+# 9. DATABASE CONTAINER COMMANDS
+# ==========================================
+
+# Run MySQL container with persistent storage
+docker run -d --name mysql-db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root123 -e MYSQL_DATABASE=studentdb -v mysqldata:/var/lib/mysql mysql:8.4
+
+# Connect to MySQL database
+docker exec -it mysql-db mysql -u root -p
+
+# Run MongoDB container
+docker run -d --name mongodb -p 27017:27017 -v mongodata:/data/db mongo
+
+# Connect to MongoDB
+docker exec -it mongodb mongosh
+
+# Run Redis container
+docker run -d --name redis-db -p 6379:6379 redis
+
+# Connect to Redis
+docker exec -it redis-db redis-cli
+
+
+# ==========================================
+# 10. ENVIRONMENT VARIABLES AND RESOURCES
+# ==========================================
+
+# Pass environment variable
+docker run -d -e APP_ENV=development nginx
+
+# Pass environment variables using .env file
+docker run -d --env-file .env nginx
+
+# Limit container memory
+docker run -d --memory=512m nginx
+
+# Limit container CPU
+docker run -d --cpus=1.5 nginx
+
+# Automatically restart container
+docker run -d --restart=always nginx
+
+# Restart container unless manually stopped
+docker run -d --restart=unless-stopped nginx
+
+# Update existing container restart policy
+docker update --restart=unless-stopped mynginx
+
+
+# ==========================================
+# 11. DOCKER HUB COMMANDS
+# ==========================================
+
+# Login to Docker Hub
+docker login
+
+# Tag image for Docker Hub
+docker tag mywebsite:v1 username/mywebsite:v1
+
+# Upload image to Docker Hub
+docker push username/mywebsite:v1
+
+# Download image from Docker Hub
+docker pull username/mywebsite:v1
+
+# Logout from Docker Hub
+docker logout
+
+
+# ==========================================
+# 12. DOCKER COMPOSE COMMANDS
+# ==========================================
+
+# Check Docker Compose version
+docker compose version
+
+# Create and start all services
+docker compose up
+
+# Start all services in background
+docker compose up -d
+
+# Build images and start services
+docker compose up -d --build
+
+# List Compose containers
+docker compose ps
+
+# Display service logs
+docker compose logs
+
+# Display live service logs
+docker compose logs -f
+
+# Stop all services
+docker compose stop
+
+# Start existing services
+docker compose start
+
+# Restart all services
+docker compose restart
+
+# Build service images
+docker compose build
+
+# Download service images
+docker compose pull
+
+# Validate Compose configuration
+docker compose config
+
+# Connect to a service container
+docker compose exec web bash
+
+# Stop and remove Compose containers and networks
+docker compose down
+
+# Remove Compose containers and associated volumes
+docker compose down -v
+
+
+# ==========================================
+# 13. IMAGE BACKUP AND RESTORE
+# ==========================================
+
+# Save image into TAR file
+docker save -o mywebsite.tar mywebsite
+
+# Load image from TAR file
+docker load -i mywebsite.tar
+
+# Export container filesystem
+docker export -o container.tar mynginx
+
+# Import container filesystem as image
+docker import container.tar restored-image
+
+
+# ==========================================
+# 14. DOCKER CLEANUP COMMANDS
+# ==========================================
+
+# Check Docker disk usage
+docker system df
+
+# Remove all stopped containers
+docker container prune
+
+# Remove dangling images
+docker image prune
+
+# Remove all unused images
+docker image prune -a
+
+# Remove unused anonymous volumes
+docker volume prune
+
+# Remove unused networks
+docker network prune
+
+# Remove unused build cache
+docker builder prune
+
+# Remove unused Docker resources
+docker system prune
+
+# Remove all unused images and other unused resources
+docker system prune -a
+
+# Remove unused resources including anonymous volumes
+docker system prune -a --volumes
+
+# Force remove ALL containers
+docker rm -f $(docker ps -aq)
+
+# Remove ALL images if not blocked by dependencies
+docker rmi -f $(docker images -q)
+</p>
